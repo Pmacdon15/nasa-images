@@ -23,8 +23,7 @@ export async function fetchImages(
 	const items: NasaApiItem[] = data?.collection?.items ?? []
 
 	return (
-		items
-			// .slice(0, 5) // 👈 first 5 only
+		items			
 			.map((item) => {
 				const meta = item.data[0]
 				const image = item.links?.find(
