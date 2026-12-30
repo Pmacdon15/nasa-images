@@ -6,8 +6,8 @@ export async function fetchImages(
 	page: number = 1,
 ): Promise<NasaImage[]> {
 	'use cache: remote'
-	cacheLife("hours")
-	// cacheTag(`images-page-${page}-query${q}`)	
+	cacheLife('hours')
+	// cacheTag(`images-page-${page}-query${q}`)
 	const res = await fetch(
 		`https://images-api.nasa.gov/search?q=${encodeURIComponent(
 			q,
@@ -22,22 +22,17 @@ export async function fetchImages(
 
 	const items: NasaApiItem[] = data?.collection?.items ?? []
 
-	return (
-		items			
-			.map((item) => {
-				const meta = item.data[0]
-				const image = item.links?.find(
-					(link) => link.render === 'image',
-				)
+	return items.map((item) => {
+		const meta = item.data[0]
+		const image = item.links?.find((link) => link.render === 'image')
 
-				return {
-					id: meta.nasa_id,
-					title: meta.title,
-					description: meta.description,
-					imageUrl: image?.href ?? null,
-					date: meta.date_created,
-					center: meta.center,
-				}
-			})
-	)
+		return {
+			id: meta.nasa_id,
+			title: meta.title,
+			description: meta.description,
+			imageUrl: image?.href ?? null,
+			date: meta.date_created,
+			center: meta.center,
+		}
+	})
 }
