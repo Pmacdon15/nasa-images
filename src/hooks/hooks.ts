@@ -17,13 +17,17 @@ export function useQueryParam(param: string, defaultValue: string = '') {
 
 	// setter
 	const setValue = useCallback(
-		(newValue: string | null) => {
+		(newValue: string | null, resetParams: string[] = []) => {
 			const params = new URLSearchParams(searchParams.toString())
 
 			if (newValue === null || newValue === '') {
 				params.delete(param)
 			} else {
 				params.set(param, newValue)
+			}
+
+			for (const key of resetParams) {
+				params.delete(key)
 			}
 
 			router.push(`${pathname}?${params.toString()}` as Route, {
